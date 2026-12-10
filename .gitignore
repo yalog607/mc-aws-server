@@ -1,0 +1,75 @@
+# ==========================================
+# Secrets, Keys & Credentials (NEVER COMMIT)
+# ==========================================
+*.pem
+*.ppk
+*.key
+*.crt
+*.p12
+.env
+.env.*
+!.env.example
+.aws/
+credentials
+*credentials*.json
+*credentials*.txt
+*credentials*.csv
+secrets.json
+secrets.yaml
+secrets.yml
+*.secret
+
+# ==========================================
+# Terraform (IaC)
+# ==========================================
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+!*.tfvars.example
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# ==========================================
+# Python & AWS Lambda Packages
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+lambda/**/*.zip
+*.zip
+
+# ==========================================
+# Game Server Backups & Temp Files
+# ==========================================
+*.tar.gz
+*.log
+*.tmp
+*.bak
+
+# ==========================================
+# IDE & OS
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
