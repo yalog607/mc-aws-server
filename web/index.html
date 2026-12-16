@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft Server Status – Auto Start/Stop AWS</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Minecraft PaperMC Server</h1>
+        <p class="subtitle">AWS Auto Start / Stop Control Panel (us-east-1)</p>
+      </div>
+      <span id="status-badge" class="badge badge-unknown">Đang tải...</span>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <div class="label">Địa chỉ kết nối (Public IP:Port)</div>
+        <div class="ip-row">
+          <code id="server-address" class="address">—</code>
+          <button id="copy-btn" class="btn btn-secondary" type="button" disabled>Copy IP</button>
+        </div>
+        <div id="instance-id" class="meta">Instance: —</div>
+      </div>
+
+      <div class="card">
+        <div class="label">Người chơi trực tuyến</div>
+        <div id="player-count" class="big-value">—</div>
+        <div class="meta">Tự dừng sau 15 phút không có người chơi</div>
+      </div>
+
+      <div class="card card-full">
+        <div class="label">Bản sao lưu S3 gần nhất (Last Backup)</div>
+        <div id="backup-name" class="value">—</div>
+        <div id="backup-meta" class="meta">Chưa có dữ liệu backup</div>
+      </div>
+    </section>
+
+    <section class="card control-card">
+      <h2>Khởi động Server (On-demand Start)</h2>
+      <div class="control-row">
+        <input
+          id="token-input"
+          type="password"
+          placeholder="Nhập Start Token..."
+          autocomplete="off"
+        />
+        <button id="start-btn" class="btn btn-primary" type="button" disabled>
+          Start Server
+        </button>
+        <button id="refresh-btn" class="btn btn-secondary" type="button">
+          Làm mới
+        </button>
+      </div>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <span id="last-updated">Chưa cập nhật</span>
+      <span id="polling-info">Tự động cập nhật mỗi 10 giây</span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
