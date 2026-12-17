@@ -8,8 +8,8 @@
 
 | Thành viên | MSSV | Vai trò | Branch Git |
 | :--- | :--- | :--- | :--- |
-| **Trần Văn Nhựt Hưng** (Hưng) | `24110232` | Serverless, Web UI, Monitoring & Cost | `feat/Hưng-serverless-web` |
-| **Nguyễn Thiện Nhân** (Nhân) | `24110291` | Infra, Compute, Game Ops & Storage | `feat/Nhân-infra-game` |
+| **Trần Văn Nhựt Hưng** (Hưng) | `24110232` | Serverless, Web UI, Monitoring & Cost | `nhhung` |
+| **Nguyễn Thiện Nhân** (Nhân) | `24110291` | Infra, Compute, Game Ops & Storage | `yalog/main` |
 
 ## 2. Mục tiêu đồ án
 Xây dựng hệ thống Game Server (**Minecraft PaperMC**) trên AWS EC2 có khả năng:
