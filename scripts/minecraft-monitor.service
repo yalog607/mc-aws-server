@@ -1,0 +1,10 @@
+[Unit]
+Description=Minecraft player count and idle monitor
+After=minecraft.service network-online.target
+
+[Service]
+Type=oneshot
+User=ubuntu
+Environment=AUTO_STOP=0
+ExecStart=/usr/bin/python3 /opt/minecraft-ops/idle_monitor.py
+TimeoutStartSec=1900
