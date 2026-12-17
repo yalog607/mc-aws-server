@@ -1,0 +1,10 @@
+[Unit]
+Description=Check Minecraft player count every minute
+
+[Timer]
+OnBootSec=1min
+OnUnitActiveSec=1min
+Unit=minecraft-monitor.service
+
+[Install]
+WantedBy=timers.target

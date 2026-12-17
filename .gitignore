@@ -73,3 +73,5 @@ lambda/**/*.zip
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+secrets/
