@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+exec >>"$SCRIPT_DIR/backup.log" 2>&1
 MC_DIR="${MC_DIR:-/opt/minecraft}"
 BUCKET="${BACKUP_BUCKET:-mc-world-backup-24110291}"
 REGION="${AWS_REGION:-us-east-1}"
