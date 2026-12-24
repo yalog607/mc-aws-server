@@ -23,9 +23,11 @@ secrets.yml
 # Terraform (IaC)
 # ==========================================
 **/.terraform/*
+**/.build/
 *.tfstate
 *.tfstate.*
 *.tfplan
+tfplan
 *.tfvars
 *.tfvars.json
 !*.tfvars.example
