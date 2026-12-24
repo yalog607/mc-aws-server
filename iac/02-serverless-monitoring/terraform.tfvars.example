@@ -1,0 +1,13 @@
+# Copy file này thành terraform.tfvars và điền giá trị thật (KHÔNG commit terraform.tfvars lên Git!)
+aws_region                   = "us-east-1"
+project_tag                  = "AutoGameServer"
+owner_tag                    = "Hung-24110232"
+lab_role_name                = "LabRole"
+instance_id                  = "i-0a83e31f2de7f195e"
+backup_bucket_name           = "mc-world-backup-24110291"
+web_bucket_name              = "mc-status-web-24110232"
+game_port                    = 25565
+allowed_ips                  = ["125.235.190.182", "171.253.214.244"]
+start_token                  = "CHANGE_ME_STRONG_TOKEN"
+grace_minutes                = 20
+watchdog_schedule_expression = "rate(30 minutes)"
