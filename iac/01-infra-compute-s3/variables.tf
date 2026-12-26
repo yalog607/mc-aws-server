@@ -20,7 +20,7 @@ variable "subnet_cidr" {
   default = "10.42.1.0/24"
   validation {
     condition     = can(cidrnetmask(var.subnet_cidr))
-    error_message = "subnet_cidr phải là IPv4 CIDR hợp lệ và nằm trong VPC."
+    error_message = "subnet_cidr phải là IPv4 CIDR hợp lệ."
   }
 }
 variable "availability_zone" {
@@ -39,8 +39,8 @@ variable "minecraft_cidrs" {
   type        = list(string)
   description = "IPv4 CIDR được phép kết nối Minecraft."
   validation {
-    condition     = alltrue([for c in var.minecraft_cidrs : can(cidrnetmask(c))])
-    error_message = "minecraft_cidrs phải gồm IPv4 CIDR hợp lệ."
+    condition     = alltrue([for c in var.minecraft_cidrs : can(cidrnetmask(c)) && try(tonumber(split("/", c)[1]) >= 8, false)])
+    error_message = "Mỗi CIDR Minecraft phải là IPv4 hợp lệ với prefix >= 8."
   }
 }
 variable "ami_id" {

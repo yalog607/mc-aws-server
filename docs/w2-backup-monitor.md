@@ -6,6 +6,8 @@ Các script trong `scripts/` được cài vào `/opt/minecraft-ops/`. Chúng d�
 
 Chạy ` /opt/minecraft-ops/backup.sh` bằng user ubuntu. Script tìm các thư mục world trực tiếp trong `/opt/minecraft` có `level.dat`, tạm tắt autosave, yêu cầu lưu, nén, bật lại autosave và tải lên S3. Backup cùng phút bị từ chối. Nếu báo không thể bật lại autosave, cần xử lý ngay qua console Minecraft.
 
+Backup ghi log mặc định tại `/var/log/minecraft-ops/backup.log`, trùng đường dẫn trong `scripts/cw-agent-config.json`. Trên EC2 đã cài đặt trước đó, tạo thư mục bằng `sudo install -d -o ubuntu -g ubuntu -m 0755 /var/log/minecraft-ops` trước khi cập nhật script và cấu hình lại CloudWatch Agent. Có thể đặt biến `BACKUP_LOG` thành đường dẫn file khác; thư mục cha phải tồn tại và user chạy backup phải có quyền ghi. Nếu đổi đường dẫn, cập nhật `file_path` tương ứng trong cấu hình CloudWatch Agent và nạp lại agent. Khi monitor gọi backup, cấu hình biến cho `minecraft-monitor.service` nếu cần thay mặc định.
+
 Thử restore vào thư mục trống: `mkdir /tmp/restore-test` rồi `/opt/minecraft-ops/restore.sh world-YYYYMMDD-HHMM.tar.gz /tmp/restore-test`. Script không ghi đè world đang chạy. Kiểm tra `level.dat` và thử mở world bằng một server riêng trước khi kết luận khôi phục thành công.
 
 ## Monitor
