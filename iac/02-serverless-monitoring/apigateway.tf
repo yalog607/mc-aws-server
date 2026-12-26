@@ -1,5 +1,5 @@
 locals {
-  allowed_cidrs = [for ip in var.allowed_ips : "${trimspace(ip)}/32"]
+  allowed_cidrs = [for ip in var.allowed_ips : "${trimsuffix(trimspace(ip), "/32")}/32"]
 
   apigw_resource_policy = jsonencode({
     Version = "2012-10-17"
