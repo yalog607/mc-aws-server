@@ -9,6 +9,7 @@ python3 -m venv /opt/awscli
 /opt/awscli/bin/pip install awscli
 ln -s /opt/awscli/bin/aws /usr/local/bin/aws
 install -d -o ubuntu -g ubuntu -m 0755 /opt/minecraft /opt/minecraft-ops
+install -d -o ubuntu -g ubuntu -m 0755 /var/log/minecraft-ops
 java -version
 aws --version
 python3 --version

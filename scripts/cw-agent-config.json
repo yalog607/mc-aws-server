@@ -10,7 +10,7 @@
             "log_stream_name": "{instance_id}/minecraft"
           },
           {
-            "file_path": "/opt/minecraft-ops/backup.log",
+            "file_path": "/var/log/minecraft-ops/backup.log",
             "log_group_name": "/gameserver/ec2",
             "log_stream_name": "{instance_id}/backup"
           }

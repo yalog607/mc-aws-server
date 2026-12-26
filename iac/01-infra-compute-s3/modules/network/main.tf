@@ -15,6 +15,16 @@ resource "aws_subnet" "public" {
   availability_zone       = var.availability_zone
   map_public_ip_on_launch = true
   tags                    = { Name = "${var.name}-public" }
+  lifecycle {
+    precondition {
+      condition = try(
+        tonumber(split("/", var.subnet_cidr)[1]) >= tonumber(split("/", var.vpc_cidr)[1]) &&
+        cidrhost("${cidrhost(var.subnet_cidr, 0)}/${split("/", var.vpc_cidr)[1]}", 0) == cidrhost(var.vpc_cidr, 0),
+        false
+      )
+      error_message = "subnet_cidr phải nằm hoàn toàn trong vpc_cidr."
+    }
+  }
 }
 resource "aws_internet_gateway" "this" {
   vpc_id = aws_vpc.this.id
