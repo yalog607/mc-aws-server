@@ -71,16 +71,19 @@ def get_recent_player_metrics(instance_id: str, minutes: int = 20) -> list[dict]
 
 
 def get_latest_backup() -> dict | None:
-    """Kiểm tra file backup .tar.gz mới nhất trên S3."""
+    """Kiểm tra file backup .tar.gz mới nhất trên S3 (dùng paginator để duyệt đủ >1.000 object)."""
     if not S3_BUCKET:
         return None
     try:
-        resp = s3_client.list_objects_v2(Bucket=S3_BUCKET, Prefix=S3_BACKUP_PREFIX)
-        contents = resp.get("Contents") or []
-        backups = [obj for obj in contents if obj["Key"].endswith(".tar.gz")]
-        if not backups:
+        paginator = s3_client.get_paginator("list_objects_v2")
+        latest = None
+        for page in paginator.paginate(Bucket=S3_BUCKET, Prefix=S3_BACKUP_PREFIX):
+            for obj in page.get("Contents") or []:
+                if obj["Key"].endswith(".tar.gz"):
+                    if latest is None or obj["LastModified"] > latest["LastModified"]:
+                        latest = obj
+        if latest is None:
             return None
-        latest = max(backups, key=lambda obj: obj["LastModified"])
         age_minutes = round(
             (datetime.now(timezone.utc) - latest["LastModified"].astimezone(timezone.utc)).total_seconds() / 60,
             1,

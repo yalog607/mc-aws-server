@@ -46,8 +46,16 @@ variable "game_port" {
 }
 
 variable "allowed_ips" {
-  description = "Danh sách Public IPv4 (không kèm /32) của các thành viên được phép gọi API"
+  description = "Danh sách Public IPv4 (có hoặc không kèm /32) của các thành viên được phép gọi API"
   type        = list(string)
+
+  validation {
+    condition = length(var.allowed_ips) > 0 && alltrue([
+      for ip in var.allowed_ips :
+      can(cidrnetmask("${trimsuffix(trimspace(ip), "/32")}/32"))
+    ])
+    error_message = "allowed_ips phải có ít nhất 1 địa chỉ IPv4 hợp lệ (có thể kèm hoặc không kèm /32)."
+  }
 }
 
 variable "start_token" {
