@@ -87,18 +87,26 @@
 **Mục tiêu:** CloudWatch Dashboard, CloudWatch Logs, CloudWatch Alarm, EventBridge Rules, Lambda Watchdog & Chi phí / Tagging.
 
 - **Màn hình hiển thị:** Tab 5 (CW Dashboard) → Tab 6 (CW Logs & Alarm) → Tab 7 (EventBridge & Learner Lab Budget).
-- **Thao tác & Lời thoại gợi ý (Hưng):**
+- **Thao tác & Lời thoại chi tiết (Hưng):**
   1. **(6:30 – 7:30) CloudWatch Dashboard & Logs tập trung:**
-     - Mở Tab 5 (`AutoGameServer-Dashboard`): chỉ rõ 4 biểu đồ (`PlayerCount`, `EC2 CPU`, `NetworkIn/Out`, `Lambda Invocations/Errors`).
-     - Mở Tab 6 (`/gameserver/ec2`): chỉ 3 luồng log từ CloudWatch Agent (PaperMC, `minecraft-monitor`, `backup.log`).
-  2. **(7:30 – 8:30) Lớp bảo vệ thứ 2 (CloudWatch Alarm + EventBridge + Watchdog):**
-     - Chỉ Alarm `gameserver-idle-players-zero` (`PlayerCount <= 0` trong 20 phút, `notBreaching`).
-     - Chỉ 2 EventBridge Rules (`gameserver-alarm-autostop-fallback` & `gameserver-watchdog-schedule` 30 phút).
-     - Mở log `/aws/lambda/gameserver-watchdog` cho thấy Watchdog chạy thực tế (`1.08–1.19 s`, `114 MB / 128 MB`) khi nhận sự kiện Alarm.
-  3. **(8:30 – 9:30) Chi phí, Tagging Compliance & Terraform:**
-     - Mở Learner Lab Budget: chỉ con số thực tế **`$2.50 / $50.00`** (chỉ tốn 5% ngân sách sau gần 1 tháng) và nêu rõ giới hạn Cost Explorer trên `voclabs`.
-     - So sánh nhanh: chạy 24/7 hết ~`$33.39`/tháng, còn On-demand 2h/ngày chỉ còn ~`$5.57`/tháng (**tiết kiệm ~83.3%**).
-     - Nhắc nhanh `13/13` tài nguyên đã gắn đủ tag và có sẵn 2 module Terraform + `deploy.sh`/`cleanup.sh` để tái lập hoặc dọn dẹp sạch sẽ.
+     - **Thao tác:** Mở Tab 5 (`AutoGameServer-Dashboard`), rê chuột chỉ lần lượt 4 biểu đồ; sau đó chuyển qua Tab 6 mở Log Group `/gameserver/ec2` chỉ 3 luồng log.
+     - **Lời thoại:**
+       > *"Cảm ơn Nhân. Tiếp theo em xin trình bày phần giám sát tập trung, lớp tự dừng dự phòng và phân tích chi phí của hệ thống.*
+       > *Đầu tiên là CloudWatch Dashboard `AutoGameServer-Dashboard` gồm 4 biểu đồ: Custom Metric `PlayerCount` do `idle_monitor.py` đẩy lên, `EC2 CPUUtilization`, lưu lượng mạng `NetworkIn/NetworkOut`, và số lượt gọi cũng như lỗi của các hàm Lambda.*
+       > *Bên cạnh chỉ số, CloudWatch Agent trên EC2 tự động gom 3 luồng log — gồm log PaperMC, log `minecraft-monitor` và `backup.log` — về chung Log Group `/gameserver/ec2`, giúp nhóm kiểm tra sự cố mà không cần SSH vào máy chủ."*
+  2. **(7:30 – 8:30) Lớp bảo vệ thứ 2 (CloudWatch Alarm + EventBridge + Lambda Watchdog):**
+     - **Thao tác:** Chuyển qua mục **Alarms → `gameserver-idle-players-zero`** → mở Tab 7 (**EventBridge Rules**) chỉ 2 rule đang `Enabled` → quay lại **CloudWatch Logs → `/aws/lambda/gameserver-watchdog`** chỉ log thực tế.
+     - **Lời thoại:**
+       > *"Để phòng trường hợp script trên EC2 bị treo khiến máy chủ chạy xuyên đêm, nhóm xây dựng thêm lớp bảo vệ tự dừng thứ 2 hoàn toàn phía Serverless.*
+       > *Cụ thể, CloudWatch Alarm `gameserver-idle-players-zero` theo dõi điều kiện `PlayerCount <= 0` trong 4 chu kỳ 5 phút liên tiếp, tức 20 phút, và đặt `Treat missing data as notBreaching` để tránh báo động giả khi EC2 đang tắt.*
+       > *Khi Alarm chuyển sang trạng thái `ALARM`, EventBridge Rule `gameserver-alarm-autostop-fallback` sẽ lập tức kích hoạt Lambda `gameserver-watchdog`. Ngoài ra còn có Rule `gameserver-watchdog-schedule` chạy định kỳ mỗi 30 phút để kiểm tra sức khỏe EC2 và bản backup mới nhất trên S3 bằng S3 paginator.*
+       > *Như thầy thấy trong log `/aws/lambda/gameserver-watchdog`, hàm đã chạy thực tế khi Alarm kích hoạt với thời gian xử lý chỉ khoảng 1.08 đến 1.19 giây và tiêu thụ 114 MB trên 128 MB RAM."*
+  3. **(8:30 – 9:30) Chi phí thực tế, So sánh 24/7 vs On-demand, Tagging & Terraform:**
+     - **Thao tác:** Mở trang **AWS Academy Learner Lab** chỉ thanh ngân sách `Used $2.5 of $50` (và có thể mở nhanh ảnh/bảng so sánh chi phí + ảnh Tagging Compliance `13/13` hoặc cấu trúc thư mục `iac/`).
+     - **Lời thoại:**
+       > *"Về chi phí vận hành: trên môi trường Learner Lab, vai trò `voclabs` bị hạn chế quyền xem Cost Explorer chi tiết, nhưng thanh ngân sách thực tế của Lab cho thấy sau hơn 3 tuần phát triển và kiểm thử, cả nhóm chỉ tiêu tốn đúng **2.5 đô trên tổng 50 đô**, tức chỉ 5% ngân sách.*
+       > *Theo bảng giá chuẩn Region `us-east-1`, nếu chạy EC2 `t3.medium` 24/7 cả tháng sẽ tốn khoảng **33.39 đô**, còn khi áp dụng kiến trúc On-demand chơi trung bình 2 giờ mỗi ngày chỉ còn khoảng **5.57 đô mỗi tháng** — tiết kiệm được **khoảng 83.3%** chi phí.*
+       > *Cuối cùng, 100% tài nguyên — tức 13 trên 13 tài nguyên — đều đã gắn đủ cặp thẻ `Project=AutoGameServer` và `Owner`, đồng thời toàn bộ hạ tầng được mã hóa bằng 2 module Terraform độc lập kèm script `deploy.sh` và `cleanup.sh` để dễ dàng tái lập hoặc dọn sạch sau khi demo."*
 
 ---
 
