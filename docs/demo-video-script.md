@@ -6,6 +6,7 @@
   - **Session 2 (4:45 – 9:30 | ~4.75 phút):** **Nhân (SV2)** share màn hình 1 mạch — Vào game Minecraft live bằng IP vừa bật → Security Group & S3 Backup/Lifecycle → Thoát game & Auto-Shutdown về `Stopped` → Tổng kết.
 - **Tổng thời lượng mục tiêu:** **~9 phút 30 giây** (đảm bảo **≤ 10 phút** theo Rubric)
 - **Định dạng xuất file:** `Demo_Video.mp4` (Full HD 1080p, 30fps, âm thanh rõ)
+- **Link Video Demo chính thức (Google Drive):** https://drive.google.com/drive/folders/1I_HNbf2g5fwbAeRGydfmSSVsQWMssU8f
 
 ---
 

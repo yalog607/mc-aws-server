@@ -33,5 +33,5 @@
 - [x] **8.** Quy trình Git Tuần 4 chuẩn chỉnh: commit rải đều, mọi PR Tuần 4 đều có Official Review (Approve) trước khi merge.
 - [x] **9.** Báo cáo Final (`Final_Report.docx` / `Final_Report.pdf`) đủ 9 chương theo Rubric, độ dài nằm gọn trong 15–30 trang, kèm `architecture-final.png`.
 - [x] **10.** Đầy đủ Worklog 4 tuần (`>= 32h/SV`, `72h/nhóm`) và Khai báo AI (Appendix B, trung bình `~35% < 70%`).
-- [x] **11.** Video Demo live trên AWS (`≤ 10 phút`, cả 2 SV cùng thuyết trình).
+- [x] **11.** Video Demo live trên AWS (`≤ 10 phút`, cả 2 SV cùng thuyết trình): https://drive.google.com/drive/folders/1I_HNbf2g5fwbAeRGydfmSSVsQWMssU8f
 - [x] **12.** Đã thực hiện Cleanup & lưu bằng chứng `evidence/w4/cleanup-proof.png` (`0` EC2 running, `0` EIP/NAT/ELB) và bấm `End Lab`.
