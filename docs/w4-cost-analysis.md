@@ -1,15 +1,15 @@
 # Phân tích Chi phí & Tối ưu Hóa (24/7 vs On-demand) – Tuần 4 (W4.3)
 
 - **Người thực hiện:** Trần Văn Nhựt Hưng (`24110232` – SV1)
-- **Ngày ghi nhận:** 29/12/2026
+- **Ngày ghi nhận:** 01/01/2027 (sau khi hoàn tất kiểm thử W4 & quay Video Demo)
 - **Môi trường:** AWS Academy Learner Lab – Account `5491-0582-2804`, Region `us-east-1`
 
 ---
 
 ## 1. Chi phí thực tế ghi nhận trên AWS Academy Learner Lab
 
-- **Tổng ngân sách thực tế đã sử dụng (tính đến 29/12/2026, sau hơn 3 tuần triển khai & kiểm thử):**
-  - **`$2.50 / $50.00`** (**5.0% ngân sách Lab**) — chứng minh cơ chế **Auto Start/Stop theo người chơi** giúp giữ chi phí thực tế ở mức cực thấp dù sử dụng EC2 `t3.medium` (2 vCPU, 4 GB RAM).
+- **Tổng ngân sách thực tế đã sử dụng (tính đến 01/01/2027, sau trọn 4 tuần triển khai, kiểm thử & quay Video Demo):**
+  - **`$3.10 / $50.00`** (**6.2% ngân sách Lab**) — chứng minh cơ chế **Auto Start/Stop theo người chơi** giúp giữ chi phí thực tế ở mức cực thấp dù sử dụng EC2 `t3.medium` (2 vCPU, 4 GB RAM).
   - **Bằng chứng:** [cost-learner-lab-budget.jpg](../evidence/w4/cost-learner-lab-budget.jpg)
 - **Giới hạn môi trường Learner Lab đối với AWS Cost Explorer:**
   - Khi truy cập **Billing and Cost Management → Cost Explorer** (để lọc theo `Service` và `Tag: Project`), role `voclabs` của AWS Academy Learner Lab bị chặn quyền IAM (`You do not have access to this page to view cost and usage details`).
